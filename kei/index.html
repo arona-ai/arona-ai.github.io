@@ -14,8 +14,10 @@ a{color:var(--link);text-underline-offset:3px}
 .card{max-width:780px;margin:36px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);font-size:14px}
 header b{font-size:17px}
-nav a{margin-left:16px;color:var(--mute);text-decoration:none}
-nav a:hover{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+nav a,nav button{margin-left:16px;color:var(--mute);text-decoration:none}
+nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+nav a:hover,nav button:hover{color:var(--ink)}
 main{padding:34px 24px 42px}
 h1{font-size:2.45rem;line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
 .meta{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 28px}
@@ -32,14 +34,14 @@ code{font:.87em ui-monospace,Consolas,monospace;background:var(--soft);padding:2
 .btn.alt{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12.5px;line-height:1.6;color:var(--mute)}
 footer p{margin:0 0 7px}
-@media(max-width:620px){body{background-attachment:scroll}.card{margin:0;border-radius:0;border-left:0;border-right:0}header,main{padding-left:18px;padding-right:18px}h1{font-size:2rem}nav a{margin-left:10px;font-size:12.5px}header{gap:8px}}
+@media(max-width:620px){body{background-attachment:scroll}.card{margin:0;border-radius:0;border-left:0;border-right:0}header,main{padding-left:18px;padding-right:18px}h1{font-size:2rem}header{flex-wrap:wrap;gap:8px}nav{width:100%;justify-content:flex-start}nav a,nav button{margin:0 10px 4px 0;font-size:12.5px}}
 </style>
 </head>
 <body>
 <div class="card">
 <header>
   <b>Kei</b>
-  <nav><a href="../">Arona</a><a href="../hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a></nav>
+  <nav><a href="../">Arona</a><a href="../hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </header>
 <main>
   <h1>Kei, một vai Blue Archive cho Discord</h1>
@@ -87,5 +89,6 @@ footer p{margin:0 0 7px}
   </footer>
 </main>
 </div>
+<script type="module" src="../site.js"></script>
 </body>
 </html>
