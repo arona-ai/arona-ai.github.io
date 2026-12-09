@@ -6,50 +6,60 @@
 <title>Kei — Blue Archive roleplay cho Discord</title>
 <meta name="description" content="Kei là bot Discord roleplay chủ đề Tendou Kei (Blue Archive): memory, scene, outfit, affection, SchaleDB.">
 <style>
-:root{--ink:#f6f8fc;--mute:#c8d3e2;--line:rgba(255,255,255,.17);--link:#a9d4ff;--card:rgba(8,15,25,.72);--soft:rgba(255,255,255,.08);color-scheme:dark}
-:root[data-theme=light]{--ink:#1c2733;--mute:#4f6175;--line:rgba(28,39,51,.16);--link:#0b6fd6;--card:rgba(255,255,255,.84);--soft:rgba(13,30,48,.07);color-scheme:light}
+:root{
+  --bg:#fbfcfe;--ink:#1c2733;--mute:#66778a;--line:#e1e8f0;--link:#0b78e3;--soft:#eef3f9;
+  --card:rgba(251,252,254,.8);--cardline:rgba(15,23,42,.07);
+  --bgimg:url(l2d.png);
+  --bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(210,235,255,.6) 55%,rgba(120,180,255,.42));
+  --ar:1.8;
+}
+:root[data-theme=dark]{--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--card:rgba(14,22,33,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(l2d.png);--bgoverlay:linear-gradient(160deg,rgba(14,22,33,.72),rgba(30,60,110,.55) 55%,rgba(60,110,190,.4))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--card:rgba(14,22,33,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(l2d.png);--bgoverlay:linear-gradient(160deg,rgba(14,22,33,.72),rgba(30,60,110,.55) 55%,rgba(60,110,190,.4))}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0b1220 url("l2d.png") center/cover fixed no-repeat;color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,10,18,.35),rgba(5,10,18,.78) 62%,rgba(5,10,18,.92))}
-:root[data-theme=light] body::before{background:linear-gradient(180deg,rgba(246,249,253,.55),rgba(246,249,253,.82) 62%,rgba(246,249,253,.94))}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
-.card{max-width:780px;margin:36px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);backdrop-filter:blur(14px)}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);font-size:14px}
-header b{font-size:17px}
-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-nav a,nav button{margin-left:16px;color:var(--mute);text-decoration:none}
-nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
-nav a:hover,nav button:hover{color:var(--ink)}
-main{padding:34px 24px 42px}
-h1{font-size:2.45rem;line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
-.meta{font-size:13px;color:var(--mute);margin:0 0 24px}
-.art{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.06);overflow:hidden;aspect-ratio:1.8}
-.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 0%}
-:root[data-theme=light] .art{background:rgba(13,30,48,.05)}
-figcaption{font-size:12.5px;line-height:1.5;color:var(--mute);margin-top:9px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat;filter:blur(5px) saturate(1.08);transform:scale(1.08)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);backdrop-filter:blur(10px);pointer-events:none}
+.card{max-width:760px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;backdrop-filter:blur(18px)}
+header{border-bottom:1px solid var(--line);font-size:15px;line-height:1}
+header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+header b{font-size:16px}
+header nav a,header nav button{margin-left:20px;color:var(--mute);text-decoration:none}
+header nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+header nav a:hover,header nav button:hover{color:var(--ink)}
+header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+@media(max-width:560px){body{background:var(--bg)}body::before{display:none}.card{margin:0;border-radius:0;box-shadow:none}}
+.w{max-width:700px;margin:0 auto;padding:0 22px}
+h1{font-size:2.3rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;padding-top:42px}
+.meta{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 32px}
+figure{margin:0 0 36px}
+.art{width:100%;aspect-ratio:var(--ar);border-radius:8px;background:var(--soft);overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:10px}
 figcaption a{color:inherit}
-p{margin:0 0 1.15em}
-h2{font-size:1.25rem;margin:2em 0 .55em}
-ul{padding-left:1.2em;margin:0 0 1.2em}
-li{margin-bottom:.45em}
-code{font:.87em ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px}
-.btn{display:inline-block;margin:6px 10px 6px 0;padding:10px 16px;border-radius:10px;background:#7fbfff;color:#07121f;font-weight:750;text-decoration:none}
-.btn.alt{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
-:root[data-theme=light] .btn.alt{background:rgba(13,30,48,.06)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12.5px;line-height:1.6;color:var(--mute)}
-footer p{margin:0 0 7px}
-@media(max-width:620px){body{background-attachment:scroll}.card{margin:0;border-radius:0;border-left:0;border-right:0}header,main{padding-left:18px;padding-right:18px}h1{font-size:2rem}header{flex-wrap:wrap;gap:8px}nav{width:100%;justify-content:flex-start}nav a,nav button{margin:0 10px 4px 0;font-size:12.5px}}
+p{margin:0 0 1.2em}
+h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:2.4em 0 .6em}
+ul{padding-left:1.2em;margin:0 0 1.2em}li{margin-bottom:.5em}li::marker{color:var(--link)}
+li b{font-weight:650}
+code{font:.85em ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:4px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 56px;font-size:13px;line-height:1.6;color:var(--mute)}
+footer a{color:inherit}
+footer p{margin:0 0 8px}
+.cnt{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cnt img{height:38px;image-rendering:pixelated}
+@media(max-width:560px){header .w{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}header nav a,header nav button{margin-left:0;margin-right:16px}}
 </style>
 </head>
 <body>
+
 <div class="card">
-<header>
+<header><div class="w">
   <b>Kei</b>
   <nav><a href="../">Arona</a><a href="../hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
-</header>
-<main>
-  <h1>Kei, một vai Blue Archive cho Discord</h1>
+</div></header>
+<main class="w">
+  <h1>Kei, 1 AI Roleplay Blue Archive cho Discord</h1>
   <p class="meta">Discord bot cho Tendou Kei. Fan project.</p>
 
   <figure>
@@ -58,11 +68,7 @@ footer p{margin:0 0 7px}
   </figure>
 
   <p>Kei là bot roleplay Discord lấy chủ đề Tendou Kei trong Blue Archive. Cô ấy trò chuyện, nhớ Sensei, đổi scene/trang phục, tra cứu học sinh và theo dõi affection theo từng kênh.</p>
-
-  <p>
-    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1579759403538587730&amp;permissions=519232&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Thêm Kei vào server</a>
-    <a class="btn alt" href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">Source code</a>
-  </p>
+  <p><a href="https://discord.com/oauth2/authorize?client_id=1579759403538587730&amp;permissions=519232&amp;scope=bot%20applications.commands" target="_blank" rel="noopener"><b>Thêm Kei vào server</b></a>, hoặc đọc <a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">source code</a>.</p>
 
   <h2>Có gì</h2>
   <ul>
@@ -90,10 +96,32 @@ footer p{margin:0 0 7px}
 
   <footer>
     <p>Ảnh nhân vật: fan art trên pixiv, bản quyền thuộc tác giả. Nền: Memorial Lobby chính thức trong game Blue Archive (ảnh L2D), bản quyền thuộc NEXON/Yostar.</p>
-    <p>Kei Bot. <a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai">github.com/Hang-D-ng-Otaku/kei-roleplay-ai</a></p>
+    <p>Kei Bot. <a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">github.com/Hang-D-ng-Otaku/kei-roleplay-ai</a></p>
+    <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@KeiAIbyIdoldange?name=KeiAIbyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
   </footer>
 </main>
 </div>
-<script type="module" src="../site.js"></script>
+
+<script>
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{
+  const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0e1621';
+  root.dataset.theme=dark?'light':'dark';
+};
+</script>
+
+<script type="module">
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
+      .then(({ BAClickFX }) => {
+        new BAClickFX({
+          outputCompositing: 'browser-overlay',
+          hostCompositing: 'screen',
+          hostCompositingSurface: 'dom-backdrop',
+        });
+      })
+      .catch(() => {});
+  }
+</script>
 </body>
 </html>

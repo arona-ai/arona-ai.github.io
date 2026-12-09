@@ -8,26 +8,29 @@
 <style>
 :root{
   --bg:#fbfcfe;--ink:#1c2733;--mute:#66778a;--line:#e1e8f0;--link:#0b78e3;--soft:#eef3f9;
+  --card:rgba(251,252,254,.8);--cardline:rgba(15,23,42,.07);
   --bgimg:url(https://static.wikitide.net/bluearchivewiki/9/96/BG_AronaRoom.jpg);
-  /* pixiv art crop (fractions of the full image). Currently panel 3 */
+  --bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(210,235,255,.6) 55%,rgba(120,180,255,.42));
   --cx:0;--cy:.499;--cw:1;--ch:.247;--ar:1.8;
 }
-:root[data-theme=dark]{--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--bgimg:url(https://static.wikitide.net/bluearchivewiki/c/ca/BG_AronaRoom_Night.jpg)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--bgimg:url(https://static.wikitide.net/bluearchivewiki/c/ca/BG_AronaRoom_Night.jpg)}}
+:root[data-theme=dark]{--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--card:rgba(14,22,33,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(https://static.wikitide.net/bluearchivewiki/c/ca/BG_AronaRoom_Night.jpg);--bgoverlay:linear-gradient(160deg,rgba(14,22,33,.72),rgba(30,60,110,.55) 55%,rgba(60,110,190,.4));--cx:0;--cy:.499;--cw:1;--ch:.247;--ar:1.8;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--ink:#d9e3ee;--mute:#8497ab;--line:#1e2c3c;--link:#6cb4ff;--soft:#16222f;--card:rgba(14,22,33,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(https://static.wikitide.net/bluearchivewiki/c/ca/BG_AronaRoom_Night.jpg);--bgoverlay:linear-gradient(160deg,rgba(14,22,33,.72),rgba(30,60,110,.55) 55%,rgba(60,110,190,.4));--cx:0;--cy:.499;--cw:1;--ch:.247;--ar:1.8}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
-body{background:#4a90d9}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgimg) center/cover no-repeat}
-.card{max-width:760px;margin:36px auto;background:var(--bg);border-radius:16px;box-shadow:0 12px 50px rgba(0,0,0,.3);overflow:hidden}
-header{border-bottom:1px solid var(--line);font-size:15px;line-height:1}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);pointer-events:none}
+@media(max-width:560px){body{background:var(--bg)}body::before{display:none}}
+.card{max-width:760px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;backdrop-filter:blur(18px)}
+header{border-bottom:1px solid var(--cardline);font-size:15px;line-height:1}
 header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
 header b{font-size:16px}
 header nav a,header nav button{margin-left:20px;color:var(--mute);text-decoration:none}
 header nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 header nav a:hover,header nav button:hover{color:var(--ink)}
 header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
-@media(max-width:560px){body{background:var(--bg)}body::before{display:none}.card{margin:0;border-radius:0;box-shadow:none}}
+@media(max-width:560px){header .w{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}header nav a,header nav button{margin-left:0;margin-right:16px}.card{margin:0;border-radius:0;border-left:0;border-right:0;box-shadow:none}}
 .w{max-width:700px;margin:0 auto;padding:0 22px}
 h1{font-size:2.3rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;padding-top:42px}
 .meta{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 32px}
@@ -42,7 +45,7 @@ h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:2.4em 0 .6em}
 ul{padding-left:1.2em;margin:0 0 1.2em}li{margin-bottom:.5em}li::marker{color:var(--link)}
 li b{font-weight:650}
 code{font:.85em ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:4px}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:24px 0 56px;font-size:13px;line-height:1.6;color:var(--mute)}
+footer{border-top:1px solid var(--cardline);margin-top:64px;padding:24px 0 56px;font-size:13px;line-height:1.6;color:var(--mute)}
 footer a{color:inherit}
 footer p{margin:0 0 8px}
 .cnt{display:flex;align-items:center;gap:10px;margin-top:14px}
@@ -54,7 +57,7 @@ footer p{margin:0 0 8px}
 <div class="card">
 <header><div class="w">
   <b>Arona Bot</b>
-  <nav><a href="kei/">Kei</a><a href="hoshino/">Hoshino</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
+  <nav><a href="kei/">Kei</a><a href="hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </div></header>
 <main class="w">
   <h1>Arona, a Blue Archive assistant for Discord</h1>
@@ -96,6 +99,8 @@ document.getElementById('theme').onclick=()=>{
   const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0e1621';
   root.dataset.theme=dark?'light':'dark';
 };
+</script>
+<script>
 // pixiv blocks hotlinking, so load through a proxy (jpg first, then png)
 (function(){
   const art=document.getElementById('art');
@@ -111,8 +116,7 @@ document.getElementById('theme').onclick=()=>{
 </script>
 
 <script type="module">
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
       .then(({ BAClickFX }) => {
         new BAClickFX({
           outputCompositing: 'browser-overlay',
