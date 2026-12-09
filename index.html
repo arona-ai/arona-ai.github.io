@@ -11,13 +11,13 @@
 <meta property="og:title" content="Arona — Blue Archive AI Assistant for Discord">
 <meta property="og:description" content="Arona is a Blue Archive themed Discord AI assistant powered by Google Gemini.">
 <meta property="og:url" content="https://arona.hangdongwibu.io/">
-<meta property="og:image" content="https://pixiv.re/140631547.jpg">
-<meta property="og:image:alt" content="Arona fan art">
+<meta property="og:image" content="https://pixiv.re/141695785.jpg">
+<meta property="og:image:alt" content="Arona fan art by Xenomorph">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arona — Blue Archive AI Assistant for Discord">
 <meta name="twitter:description" content="Arona is a Blue Archive themed Discord AI assistant powered by Google Gemini.">
-<meta name="twitter:image" content="https://pixiv.re/140631547.jpg">
+<meta name="twitter:image" content="https://pixiv.re/141695785.jpg">
 <style>
 :root{
   --bg:#fbfcfe;--ink:#1c2733;--mute:#66778a;--line:#e1e8f0;--link:#0b78e3;--soft:#eef3f9;
@@ -77,8 +77,8 @@ footer p{margin:0 0 8px}
   <p class="meta">Discord bot powered by Google Gemini. Fan project.</p>
 
   <figure>
-    <div class="art" id="art" role="img" aria-label="Arona, fan art panel"></div>
-    <figcaption>Art: <a href="https://www.pixiv.net/en/artworks/140631547" target="_blank" rel="noopener">フルスロットルでいくよ、アロナ</a> by ばかきんぐ on pixiv. All rights belong to the artist.</figcaption>
+    <div class="art" id="art" role="img" aria-label="Arona fan art by Xenomorph"></div>
+    <figcaption>Art: <a href="https://www.pixiv.net/en/artworks/141695785" target="_blank" rel="noopener">Artwork on Pixiv</a> by <a href="https://www.pixiv.net/en/users/33950104" target="_blank" rel="noopener">Xenomorph</a>. All rights belong to the artist.</figcaption>
   </figure>
 
   <p>Arona is a Discord AI assistant themed around the Shittim Chest OS from Blue Archive. She chats, searches the web, runs code, looks up student data, and can join voice channels, all while keeping the personality of the game's Arona.</p>
@@ -119,7 +119,7 @@ document.getElementById('theme').onclick=()=>{
   const art=document.getElementById('art');
   const go=i=>{
     const e=['jpg','png'][i]; if(!e) return;
-    const u='https://pixiv.re/140631547.'+e, im=new Image();
+    const u='https://pixiv.re/141695785.'+e, im=new Image();
     im.onload=()=>art.style.setProperty('--img','url('+u+')');
     im.onerror=()=>go(i+1);
     im.src=u;
