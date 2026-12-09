@@ -26,10 +26,11 @@ header b{font-size:16px}
 header nav a,header nav button{margin-left:20px;color:var(--mute);text-decoration:none}
 header nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 header nav a:hover,header nav button:hover{color:var(--ink)}
+header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
 @media(max-width:560px){body{background:var(--bg)}body::before{display:none}.card{margin:0;border-radius:0;box-shadow:none}}
 .w{max-width:700px;margin:0 auto;padding:0 22px}
 h1{font-size:2.3rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;padding-top:42px}
-.meta{font-size:12.5px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 32px}
+.meta{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 32px}
 figure{margin:0 0 36px}
 .art{width:100%;aspect-ratio:var(--ar);border-radius:8px;background:var(--soft) no-repeat;background-image:var(--img);
   background-size:calc(100%/var(--cw)) auto;
@@ -57,7 +58,7 @@ footer p{margin:0 0 8px}
 </div></header>
 <main class="w">
   <h1>Arona, a Blue Archive assistant for Discord</h1>
-  <p class="meta">Discord bot · Powered by Google Gemini · Fan project</p>
+  <p class="meta">Discord bot powered by Google Gemini. Fan project.</p>
 
   <figure>
     <div class="art" id="art" role="img" aria-label="Arona, fan art panel"></div>
@@ -110,14 +111,17 @@ document.getElementById('theme').onclick=()=>{
 </script>
 
 <script type="module">
-  import { BAClickFX } from 'https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js';
-
-  const fx = new BAClickFX(
-  {
-    outputCompositing: 'browser-overlay',
-    hostCompositing: 'screen',
-    hostCompositingSurface: 'dom-backdrop',
-  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
+      .then(({ BAClickFX }) => {
+        new BAClickFX({
+          outputCompositing: 'browser-overlay',
+          hostCompositing: 'screen',
+          hostCompositingSurface: 'dom-backdrop',
+        });
+      })
+      .catch(() => {});
+  }
 </script>
 </body>
 </html>
