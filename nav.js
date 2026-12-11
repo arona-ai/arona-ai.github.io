@@ -18,6 +18,12 @@
     if (e.target.closest('a,button')) set(false);
   });
 
+  document.addEventListener('click', (e) => {
+    if (!nav.hasAttribute('data-open')) return;
+    if (nav.contains(e.target) || btn.contains(e.target)) return;
+    set(false);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') set(false);
   });

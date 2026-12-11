@@ -72,10 +72,10 @@ footer p{margin:0 0 8px}
   .card{margin:0;border-radius:0;border-left:0;border-right:0;box-shadow:none}
   header .w{position:relative;height:58px;gap:12px}
   .nav-toggle{display:inline-flex}
-  header nav{position:absolute;top:100%;left:-22px;right:-22px;display:none;flex-direction:column;padding:4px 22px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 34px rgba(0,0,0,.2);z-index:30}
+  header nav{position:absolute;top:calc(100% + 8px);right:22px;left:auto;display:none;flex-direction:column;width:min(230px,calc(100vw - 44px));padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:30}
   header nav[data-open]{display:flex}
-  header nav a,header nav button{display:block;width:100%;margin:0;padding:12px 2px;border-top:1px solid var(--line);font-size:16px;text-align:right}
-  header nav a:first-child{border-top:0}
+  header nav a,header nav button{display:block;width:100%;margin:0;padding:11px 12px;border:0;border-radius:8px;font-size:15px;line-height:1.4;text-align:left}
+  header nav a:hover,header nav button:hover{background:var(--soft)}
 }
 </style>
 </head>
