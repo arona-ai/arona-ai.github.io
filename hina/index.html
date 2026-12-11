@@ -23,17 +23,17 @@
   --bg:#fbfcfe;--ink:#1c2733;--mute:#66778a;--line:#e1e8f0;--link:#c0395f;--soft:#f9eef2;
   --card:rgba(251,252,254,.8);--cardline:rgba(15,23,42,.07);
   --bgimg:url(l2d.jpg);
-  --bgoverlay:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,226,236,.55) 55%,rgba(210,120,150,.35));
+  --bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(215,235,255,.55) 55%,rgba(130,180,240,.38));
   --ar:1.8;
 }
-:root[data-theme=dark]{--bg:#140d14;--ink:#f2e6ed;--mute:#c0a8b6;--line:#33202c;--link:#ff8fb3;--soft:#241520;--card:rgba(20,13,20,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(l2d.jpg);--bgoverlay:linear-gradient(160deg,rgba(20,13,20,.74),rgba(75,25,45,.55) 55%,rgba(140,45,80,.4))}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140d14;--ink:#f2e6ed;--mute:#c0a8b6;--line:#33202c;--link:#ff8fb3;--soft:#241520;--card:rgba(20,13,20,.72);--cardline:rgba(255,255,255,.08);--bgimg:url(l2d.jpg);--bgoverlay:linear-gradient(160deg,rgba(20,13,20,.74),rgba(75,25,45,.55) 55%,rgba(140,45,80,.4))}}
+:root[data-theme=dark]{--bg:#0b1220;--ink:#f6f8fc;--mute:#c8d3e2;--line:#1e2c3c;--link:#ff9bb8;--soft:#16222f;--card:rgba(8,15,25,.62);--cardline:rgba(255,255,255,.14);--bgimg:url(l2d.jpg);--bgoverlay:linear-gradient(160deg,rgba(8,14,28,.7),rgba(30,60,115,.55) 55%,rgba(70,120,190,.4))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--ink:#f6f8fc;--mute:#c8d3e2;--line:#1e2c3c;--link:#ff9bb8;--soft:#16222f;--card:rgba(8,15,25,.62);--cardline:rgba(255,255,255,.14);--bgimg:url(l2d.jpg);--bgoverlay:linear-gradient(160deg,rgba(8,14,28,.7),rgba(30,60,115,.55) 55%,rgba(70,120,190,.4))}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 body{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat;filter:blur(5px) saturate(1.08);transform:scale(1.08)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);backdrop-filter:blur(10px);pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);pointer-events:none}
 .card{max-width:760px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;backdrop-filter:blur(18px)}
 header{border-bottom:1px solid var(--line);font-size:15px;line-height:1}
 header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
@@ -42,7 +42,7 @@ header nav a,header nav button{margin-left:20px;color:var(--mute);text-decoratio
 header nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 header nav a:hover,header nav button:hover{color:var(--ink)}
 header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
-@media(max-width:560px){body{background:var(--bg)}body::before{display:none}.card{margin:0;border-radius:0;box-shadow:none}}
+@media(max-width:560px){body{background:var(--bg);background-attachment:scroll}.card{margin:0;border-radius:0;box-shadow:none}}
 .w{max-width:700px;margin:0 auto;padding:0 22px}
 h1{font-size:2.3rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;padding-top:42px}
 .meta{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 32px}
@@ -122,7 +122,7 @@ footer p{margin:0 0 8px}
   <p>Xem <a href="privacy.html">Privacy Policy</a> và <a href="tos.html">Terms of Service</a>. Hina là fan project, không liên kết với NEXON Games, Yostar hay Discord.</p>
 
   <footer>
-    <p>Ảnh nhân vật: fan art trên pixiv, bản quyền thuộc tác giả. Nền: Memorial Lobby chính thức trong game Blue Archive (ảnh L2D), bản quyền thuộc NEXON/Yostar.</p>
+    <p>Ảnh nhân vật: fan art trên pixiv, bản quyền thuộc tác giả. Nền: ảnh L2D trong game Blue Archive (từ <a href="https://youtu.be/PS9510kNiYc" target="_blank" rel="noopener">video</a>), bản quyền thuộc NEXON/Yostar.</p>
     <p>Hina Bot. <a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support server</a></p>
     <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@HinaAIbyIdoldange?name=HinaAIbyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
   </footer>
@@ -132,7 +132,7 @@ footer p{margin:0 0 8px}
 <script>
 const root=document.documentElement;
 document.getElementById('theme').onclick=()=>{
-  const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#140d14';
+  const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0b1220';
   root.dataset.theme=dark?'light':'dark';
 };
 </script>
