@@ -63,7 +63,20 @@ footer a{color:inherit}
 footer p{margin:0 0 8px}
 .cnt{display:flex;align-items:center;gap:10px;margin-top:14px}
 .cnt img{height:38px;image-rendering:pixelated}
-@media(max-width:560px){header .w{height:auto;flex-wrap:wrap;gap:6px;padding-top:12px;padding-bottom:12px}header nav a,header nav button{margin-left:0;margin-right:16px}}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--mute);font-size:19px;line-height:1;cursor:pointer}
+.nav-toggle:hover{color:var(--ink)}
+@media(max-width:560px){
+  body{font-size:16px}
+  h1{font-size:1.8rem;padding-top:30px}
+  .meta{margin-bottom:24px}
+  .card{margin:0;border-radius:0;border-left:0;border-right:0;box-shadow:none}
+  header .w{position:relative;height:58px;gap:12px}
+  .nav-toggle{display:inline-flex}
+  header nav{position:absolute;top:100%;left:-22px;right:-22px;display:none;flex-direction:column;padding:4px 22px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 34px rgba(0,0,0,.2);z-index:30}
+  header nav[data-open]{display:flex}
+  header nav a,header nav button{display:block;width:100%;margin:0;padding:12px 2px;border-top:1px solid var(--line);font-size:16px;text-align:left}
+  header nav a:first-child{border-top:0}
+}
 </style>
 </head>
 <body>
@@ -71,7 +84,8 @@ footer p{margin:0 0 8px}
 <div class="card">
 <header><div class="w">
   <b>Kei</b>
-  <nav><a href="../">Arona</a><a href="../hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+  <nav id="site-nav"><a href="../">Arona</a><a href="../hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/Hang-D-ng-Otaku/kei-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </div></header>
 <main class="w">
   <h1>Kei — Bot roleplay AI Blue Archive trên Discord</h1>
@@ -124,6 +138,7 @@ document.getElementById('theme').onclick=()=>{
   root.dataset.theme=dark?'light':'dark';
 };
 </script>
+<script src="../nav.js"></script>
 
 <script type="module">
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

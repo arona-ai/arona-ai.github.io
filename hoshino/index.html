@@ -34,12 +34,14 @@ body{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);pointer-events:none}
 .card{max-width:780px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5);backdrop-filter:blur(16px)}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--cardline);font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid var(--cardline);font-size:14px;position:relative}
 header b{font-size:17px}
 nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 nav a,nav button{margin-left:16px;color:var(--mute);text-decoration:none}
 nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 nav a:hover,nav button:hover{color:var(--ink)}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;background:none;border:1px solid var(--cardline);border-radius:10px;color:var(--mute);font-size:19px;line-height:1;cursor:pointer}
+.nav-toggle:hover{color:var(--ink)}
 main{padding:34px 24px 42px}
 h1{font-size:2.45rem;line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
 .meta{font-size:13px;color:var(--mute);margin:0 0 24px}
@@ -56,14 +58,26 @@ code{font:.87em ui-monospace,Consolas,monospace;background:var(--soft);padding:2
 .btn.alt{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--cardline)}
 footer{border-top:1px solid var(--cardline);margin-top:40px;padding-top:18px;font-size:12.5px;line-height:1.6;color:var(--mute)}
 footer p{margin:0 0 7px}
-@media(max-width:620px){body{background-attachment:scroll}.card{margin:0;border-radius:0;border-left:0;border-right:0}header,main{padding-left:18px;padding-right:18px}h1{font-size:2rem}header{flex-wrap:wrap;gap:8px}nav{width:100%;justify-content:flex-start}nav a,nav button{margin:0 10px 4px 0;font-size:12.5px}}
+@media(max-width:620px){
+  body{background-attachment:scroll;font-size:16px}
+  .card{margin:0;border-radius:0;border-left:0;border-right:0}
+  header,main{padding-left:18px;padding-right:18px}
+  header{height:58px;padding-top:0;padding-bottom:0;gap:12px}
+  .nav-toggle{display:inline-flex}
+  h1{font-size:1.85rem}
+  nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;padding:4px 18px 14px;background:var(--bg);border-bottom:1px solid var(--cardline);box-shadow:0 20px 34px rgba(0,0,0,.28);z-index:30}
+  nav[data-open]{display:flex}
+  nav a,nav button{display:block;width:100%;margin:0;padding:12px 2px;border-top:1px solid var(--cardline);font-size:15px;text-align:left}
+  nav a:first-child{border-top:0}
+}
 </style>
 </head>
 <body>
 <div class="card">
 <header>
   <b>Hoshino</b>
-  <nav><a href="../">Arona</a><a href="../kei/">Kei</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/hoshino-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+  <nav id="site-nav"><a href="../">Arona</a><a href="../kei/">Kei</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/hoshino-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </header>
 <main>
   <h1>Hoshino — Bot roleplay AI Blue Archive trên Discord</h1>
@@ -111,6 +125,7 @@ footer p{margin:0 0 7px}
   </footer>
 </main>
 </div>
+<script src="../nav.js"></script>
 <script type="module" src="../site.js"></script>
 </body>
 </html>
