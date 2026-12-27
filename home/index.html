@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dante — Blog cá nhân</title>
+<meta name="description" content="Blog cá nhân của Dante. Tôi làm Arona, Hina, Hoshino và Kei — bot AI Blue Archive cho Discord.">
+<link rel="canonical" href="https://arona.hangdongwibu.io/home/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dante">
+<meta property="og:title" content="Dante — Blog cá nhân">
+<meta property="og:description" content="Blog cá nhân của Dante. Tôi làm Arona, Hina, Hoshino và Kei — bot AI Blue Archive cho Discord. Art: https://www.pixiv.net/en/artworks/150880378">
+<meta property="og:url" content="https://arona.hangdongwibu.io/home/">
+<meta property="og:image" content="https://pixiv.re/150880378.jpg">
+<meta property="og:image:alt" content="Fan art Arona trong Blue Archive by もちまる">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dante — Blog cá nhân">
+<meta name="twitter:description" content="Blog cá nhân của Dante. Tôi làm Arona, Hina, Hoshino và Kei — bot AI Blue Archive cho Discord. Art: https://www.pixiv.net/en/artworks/150880378">
+<meta name="twitter:image" content="https://pixiv.re/150880378.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9f0f7;
+  --bgimg:url(bg.jpg);
+  --scrim:rgba(16,32,48,0);
+  --surface:rgba(255,255,255,.95);
+  --ink:#102030;
+  --muted:#485d73;
+  --line:#d9e3ed;
+  --accent:#1c6dd0;
+  --accent-hover:#155ab0;
+  --accent-soft:#eef5fd;
+  --on-accent:#ffffff;
+  --shadow:rgba(16,32,48,.05);
+}
+:root[data-theme=dark]{
+  --bg:#0b141e;
+  --scrim:rgba(7,13,21,.55);
+  --surface:rgba(17,29,42,.94);
+  --ink:#eaf1f8;
+  --muted:#9fb2c5;
+  --line:#223243;
+  --accent:#7db7ff;
+  --accent-hover:#a3caff;
+  --accent-soft:#16283b;
+  --on-accent:#08131f;
+  --shadow:rgba(0,0,0,.3);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0b141e;
+  --scrim:rgba(7,13,21,.55);
+  --surface:rgba(17,29,42,.94);
+  --ink:#eaf1f8;
+  --muted:#9fb2c5;
+  --line:#223243;
+  --accent:#7db7ff;
+  --accent-hover:#a3caff;
+  --accent-soft:#16283b;
+  --on-accent:#08131f;
+  --shadow:rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--scrim),var(--scrim)),var(--bgimg);background-position:center 30%;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+
+.card{max-width:840px;margin:32px auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px var(--shadow);overflow:hidden}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:14px;height:60px}
+header .brand{font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+header nav{display:flex;align-items:center;justify-content:flex-end}
+header nav a,header nav button{margin-left:15px;color:var(--muted);font-size:13.5px;text-decoration:none;white-space:nowrap}
+header nav button{font-family:inherit;background:none;border:0;padding:0;cursor:pointer}
+header nav a:hover,header nav button:hover{color:var(--ink)}
+header nav a[aria-current=page]{color:var(--ink);font-weight:600}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
+.nav-toggle:hover{color:var(--ink)}
+.w{max-width:760px;margin:0 auto;padding:0 32px}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start;padding:44px 0 8px}
+.intro h1{font-size:clamp(1.9rem,4.6vw,2.35rem);line-height:1.15;font-weight:700;letter-spacing:-.03em;margin:0 0 14px}
+.intro-copy>p{margin:0 0 22px;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;transition:background .15s ease}
+.btn:hover{background:var(--accent-hover)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;transition:border-color .15s ease,color .15s ease}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost svg{width:17px;height:17px;flex:none}
+.quiet-link{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+.quiet-link:hover{color:var(--ink)}
+
+.portrait{margin:0}
+.portrait a{display:block}
+.art{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--accent-soft)}
+.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.portrait figcaption{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.portrait figcaption a{color:inherit}
+
+/* Sections */
+.section{margin-top:44px}
+.section>h2{font-size:18px;font-weight:600;letter-spacing:-.015em;margin:0 0 10px}
+.bot-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.bot{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.bot h3{font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0 0 3px;line-height:1.35}
+.bot h3 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.bot p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);max-width:52ch}
+.bot-actions{display:flex;align-items:center;gap:14px;flex:none}
+.add{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.add:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.more{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.more:hover{color:var(--ink);text-decoration:underline}
+
+.server{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--accent-soft);color:var(--ink);text-decoration:none;transition:border-color .15s ease}
+.server:hover{border-color:var(--accent)}
+.server-ico{flex:none;display:grid;place-items:center;width:22px;height:22px;color:var(--accent)}
+.server-ico svg{width:22px;height:22px}
+.server-txt{flex:1;min-width:0}
+.server-txt b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.server-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.server-url{flex:none;font-size:13px;color:var(--muted);white-space:nowrap}
+.server:hover .server-url{color:var(--accent)}
+
+.also{margin:28px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.also a{color:var(--ink)}
+.also a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 36px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+footer p{margin:0 0 6px}
+footer a{color:inherit}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+.cnt{display:flex;align-items:center;gap:10px;margin-top:14px;font-variant-numeric:tabular-nums}
+.cnt img{height:32px;image-rendering:pixelated}
+
+@media(max-width:640px){
+  .card{margin:14px;border-radius:16px}
+  .w{padding:0 20px}
+  header .w{position:relative;height:56px;gap:12px}
+  .nav-toggle{display:inline-flex}
+  header nav{position:absolute;top:calc(100% + 8px);right:20px;left:auto;display:none;flex-direction:column;align-items:stretch;width:min(230px,calc(100vw - 40px));padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px rgba(16,32,48,.16);z-index:30}
+  header nav[data-open]{display:flex}
+  header nav a,header nav button{display:block;width:100%;margin:0;padding:11px 12px;border-radius:8px;font-size:15px;line-height:1.4;text-align:left}
+  header nav a:hover,header nav button:hover{background:var(--accent-soft)}
+  body{background-image:none;background-color:var(--bg);background-attachment:scroll}
+  .intro{grid-template-columns:1fr;gap:28px;padding-top:30px}
+  .portrait{width:min(78%,270px)}
+  .bot{flex-direction:column;align-items:flex-start;gap:12px}
+  .server{flex-wrap:wrap}
+  .server-url{width:100%;padding-left:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<header><div class="w">
+  <a class="brand" href="../home/">Dante</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+  <nav id="site-nav"><a href="./" aria-current="page">Home</a><a href="../">Arona</a><a href="../hina/">Hina</a><a href="../hoshino/">Hoshino</a><a href="../kei/">Kei</a><a href="../privacy.html">Privacy</a><a href="../tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
+</div></header>
+
+<main>
+<div class="w">
+
+  <section class="intro">
+    <div class="intro-copy">
+      <h1>Xin chào, tôi là Dante</h1>
+      <p id="desc">Tôi làm Arona, Hina, Hoshino và Kei — bot AI Blue Archive cho Discord.</p>
+      <div class="cta-row">
+        <a class="btn" href="../facebook/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Ghé page Facebook của Dante
+        </a>
+        <a class="btn-ghost" href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+          Tham gia support server
+        </a>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <a href="https://www.pixiv.net/en/artworks/150880378" target="_blank" rel="noopener" aria-label="Xem fan art Arona của もちまる trên Pixiv">
+        <div class="art"><img src="https://images.weserv.nl/?url=pixiv.re/150880378.jpg&amp;w=900&amp;output=jpg&amp;q=82" width="900" height="1955" alt="Fan art Arona trong Blue Archive by もちまる" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://pixiv.re/150880378.jpg'"></div>
+      </a>
+      <figcaption>Fan art <a href="https://www.pixiv.net/en/artworks/150880378" target="_blank" rel="noopener">もちまる</a> trên Pixiv. Bản quyền thuộc tác giả.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="bots">
+    <h2>Các bot</h2>
+    <ul class="bot-list">
+      <li class="bot">
+        <div>
+          <h3>Hina <span>Sorasaki Hina</span></h3>
+          <p>Nghiêm túc, nhưng dịu dàng theo cách riêng. Có memory, scene, outfit và affection theo từng kênh.</p>
+        </div>
+        <div class="bot-actions">
+          <a class="add" href="https://discord.com/oauth2/authorize?client_id=1580763543530381415" target="_blank" rel="noopener">Thêm vào server</a>
+          <a class="more" href="../hina/">Chi tiết</a>
+        </div>
+      </li>
+      <li class="bot">
+        <div>
+          <h3>Hoshino <span>Takanashi Hoshino</span></h3>
+          <p>Vui vẻ, hay trêu Sensei, nhưng luôn để ý mọi người. Có memory, scene, outfit và affection theo từng kênh.</p>
+        </div>
+        <div class="bot-actions">
+          <a class="add" href="https://discord.com/oauth2/authorize?client_id=1546006920324849755&amp;permissions=519232&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Thêm vào server</a>
+          <a class="more" href="../hoshino/">Chi tiết</a>
+        </div>
+      </li>
+      <li class="bot">
+        <div>
+          <h3>Kei <span>Tendou Kei</span></h3>
+          <p>Thẳng thắn, bướng bỉnh mà chân thành. Có memory, scene, outfit và affection theo từng kênh.</p>
+        </div>
+        <div class="bot-actions">
+          <a class="add" href="https://discord.com/oauth2/authorize?client_id=1579759403538587730&amp;permissions=519232&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Thêm vào server</a>
+          <a class="more" href="../kei/">Chi tiết</a>
+        </div>
+      </li>
+      <li class="bot">
+        <div>
+          <h3>Arona <span>Trợ lý AI</span></h3>
+          <p>Bot agent đa năng: trò chuyện, tìm kiếm web, chạy code, tra cứu Kivotos và tham gia voice. Cần tự mang API key để mở khóa full sức mạnh.</p>
+        </div>
+        <div class="bot-actions">
+          <a class="add" href="https://discord.com/oauth2/authorize?client_id=1408687384962269307" target="_blank" rel="noopener">Thêm vào server</a>
+          <a class="more" href="../">Chi tiết</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Support server</h2>
+    <a class="server" href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">
+      <span class="server-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></span>
+      <span class="server-txt">
+        <b>Tham gia Discord server</b>
+        <span>Thử bot trước khi thêm vào server của bạn.</span>
+      </span>
+      <span class="server-url">discord.gg/mzeQTHgxWG</span>
+    </a>
+  </section>
+
+  <p class="also">Còn có <a href="../ba-motion-swapper/">BA Motion Swapper</a>.</p>
+
+  <footer>
+    <p>Fan project, không liên kết với NEXON Games, Yostar hay Discord. Blue Archive và các nhân vật thuộc về chủ sở hữu tương ứng.</p>
+    <p>Ảnh nhân vật là fan art của もちまる trên Pixiv, bản quyền thuộc tác giả.</p>
+    <div class="foot-links">
+      <a href="../">Arona</a>
+      <a href="../hina/">Hina</a>
+      <a href="../hoshino/">Hoshino</a>
+      <a href="../kei/">Kei</a>
+      <a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a>
+      <a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support server</a>
+      <a href="../facebook/">Facebook</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../tos.html">Terms</a>
+    </div>
+    <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@AronaHomebyIdoldange?name=AronaHomebyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
+  </footer>
+
+</div>
+</main>
+</div>
+
+<script>
+const root=document.documentElement;
+const saved=localStorage.getItem('theme');
+if(saved==='light'||saved==='dark') root.dataset.theme=saved;
+document.getElementById('theme').onclick=()=>{
+  const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0b141e';
+  const next=dark?'light':'dark';
+  root.dataset.theme=next;
+  localStorage.setItem('theme',next);
+};
+</script>
+<script src="../nav.js"></script>
+<script type="module">
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
+      .then(({ BAClickFX }) => {
+        new BAClickFX({
+          outputCompositing: 'browser-overlay',
+          hostCompositing: 'screen',
+          hostCompositingSurface: 'dom-backdrop',
+        });
+      })
+      .catch(() => {});
+  }
+</script>
+<script>
+(() => {
+  const RARE = 0.001;
+  if (Math.random() >= RARE) return;
+  const el = document.getElementById('desc');
+  if (el) el.textContent = "Free will is an illusion. You have already chosen me, you just don't know it yet.";
+})();
+</script>
+</body>
+</html>

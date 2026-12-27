@@ -39,7 +39,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgover
 header{border-bottom:1px solid var(--cardline);font-size:15px;line-height:1}
 header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
 header b{font-size:16px}
-header nav a,header nav button{margin-left:20px;color:var(--mute);text-decoration:none}
+header nav a,header nav button{margin-left:14px;color:var(--mute);text-decoration:none;white-space:nowrap}
 header nav button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 header nav a:hover,header nav button:hover{color:var(--ink)}
 header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
@@ -84,7 +84,7 @@ footer p{margin:0 0 8px}
 <header><div class="w">
   <b>Arona Bot</b>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
-  <nav id="site-nav"><a href="kei/">Kei</a><a href="hina/">Hina</a><a href="hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
+  <nav id="site-nav"><a href="home/">Home</a><a href="kei/">Kei</a><a href="hina/">Hina</a><a href="hoshino/">Hoshino</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </div></header>
 <main class="w">
   <h1>Arona, a Blue Archive assistant for Discord</h1>
@@ -95,7 +95,7 @@ footer p{margin:0 0 8px}
     <figcaption>Art: <a href="https://www.pixiv.net/en/artworks/141695785" target="_blank" rel="noopener">Artwork on Pixiv</a> by <a href="https://www.pixiv.net/en/users/33950104" target="_blank" rel="noopener">Xenomorph</a>. All rights belong to the artist.</figcaption>
   </figure>
 
-  <p>Arona is a Discord AI assistant themed around the Shittim Chest OS from Blue Archive. She chats, searches the web, runs code, looks up student data, and can join voice channels, all while keeping the personality of the game's Arona.</p>
+  <p id="desc">Arona is a Discord AI assistant themed around the Shittim Chest OS from Blue Archive. She chats, searches the web, runs code, looks up student data, and can join voice channels, all while keeping the personality of the game's Arona.</p>
   <p><a href="https://discord.com/oauth2/authorize?client_id=1408687384962269307" target="_blank" rel="noopener"><b>Add Arona to your server</b></a>, join the <a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">support server</a>, or read the <a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">source code</a>.</p>
 
   <h2>What she can do</h2>
@@ -114,7 +114,7 @@ footer p{margin:0 0 8px}
   <footer>
     <p>Fan project, not affiliated with Nexon Games or Yostar. Blue Archive and Arona belong to their respective owners.</p>
     <p>Cover: Arona's room, from the <a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>. &copy; Nexon Games.</p>
-    <p><a href="https://github.com/idoldange/Arona/issues" target="_blank" rel="noopener">Bug reports</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
+    <p><a href="https://github.com/idoldange/Arona/issues" target="_blank" rel="noopener">Bug reports</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="facebook/">Facebook</a></p>
     <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@AronaAIbyIdoldange?name=AronaAIbyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
   </footer>
 </main>
@@ -154,6 +154,14 @@ document.getElementById('theme').onclick=()=>{
       })
       .catch(() => {});
   }
+</script>
+<script>
+(() => {
+  const RARE = 0.001;
+  if (Math.random() >= RARE) return;
+  const el = document.getElementById('desc');
+  if (el) el.textContent = "Free will is an illusion. You have already chosen me, you just don't know it yet.";
+})();
 </script>
 </body>
 </html>
