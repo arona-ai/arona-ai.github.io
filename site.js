@@ -13,7 +13,7 @@ if (themeButton) {
   };
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
     .then(({ BAClickFX }) => {
       new BAClickFX({

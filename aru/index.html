@@ -21,20 +21,20 @@
 <style>
 :root{
   --bg:#fbfcfe;--ink:#1c2733;--mute:#66778a;--line:#e1e8f0;--link:#9b2335;--soft:#f8ecef;
-  --card:rgba(251,252,254,.84);--cardline:rgba(15,23,42,.07);
+  --card:rgba(251,252,254,.95);--cardline:rgba(15,23,42,.07);
   --bgimg:url(bg-aru.webp);
   --bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,225,232,.48) 55%,rgba(155,35,53,.16));
   --ar:1.8;
 }
-:root[data-theme=dark]{--bg:#0e1621;--ink:#f4edf0;--mute:#c9b6bd;--line:#33222a;--link:#ff9db0;--soft:#24171d;--card:rgba(20,13,17,.76);--cardline:rgba(255,255,255,.1);--bgimg:url(bg-aru.webp);--bgoverlay:linear-gradient(160deg,rgba(20,10,14,.72),rgba(75,22,38,.55) 55%,rgba(130,35,60,.36))}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--ink:#f4edf0;--mute:#c9b6bd;--line:#33222a;--link:#ff9db0;--soft:#24171d;--card:rgba(20,13,17,.76);--cardline:rgba(255,255,255,.1);--bgimg:url(bg-aru.webp);--bgoverlay:linear-gradient(160deg,rgba(20,10,14,.72),rgba(75,22,38,.55) 55%,rgba(130,35,60,.36))}}
+:root[data-theme=dark]{--bg:#0e1621;--ink:#f4edf0;--mute:#c9b6bd;--line:#33222a;--link:#ff9db0;--soft:#24171d;--card:rgba(20,13,17,.92);--cardline:rgba(255,255,255,.1);--bgimg:url(bg-aru.webp);--bgoverlay:linear-gradient(160deg,rgba(20,10,14,.72),rgba(75,22,38,.55) 55%,rgba(130,35,60,.36))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--ink:#f4edf0;--mute:#c9b6bd;--line:#33222a;--link:#ff9db0;--soft:#24171d;--card:rgba(20,13,17,.92);--cardline:rgba(255,255,255,.1);--bgimg:url(bg-aru.webp);--bgoverlay:linear-gradient(160deg,rgba(20,10,14,.72),rgba(75,22,38,.55) 55%,rgba(130,35,60,.36))}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 body{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgoverlay);pointer-events:none}
-.card{max-width:760px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;backdrop-filter:blur(18px)}
+.card{max-width:760px;margin:36px auto;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
 header{border-bottom:1px solid var(--line);font-size:15px;line-height:1}
 header .w{display:flex;justify-content:space-between;align-items:center;height:60px}
 header b{font-size:16px}
@@ -47,8 +47,11 @@ header nav a:focus-visible,header nav button:focus-visible{outline:2px solid var
 h1{font-size:2.3rem;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 12px;padding-top:42px}
 .meta{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 32px}
 figure{margin:0 0 36px}
-.art{width:100%;max-width:430px;margin:0 auto;aspect-ratio:3472/4911;border-radius:12px;background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.78),rgba(155,35,53,.10) 72%);overflow:hidden;border:1px solid var(--cardline)}
-.art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.art-link{display:block;width:100%;max-width:430px;margin:0 auto;text-decoration:none;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.art-link:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.art-link:hover img{opacity:.92}
+.art{width:100%;aspect-ratio:3472/4911;border-radius:12px;background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.78),rgba(155,35,53,.10) 72%);overflow:hidden;border:1px solid var(--cardline)}
+.art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:opacity .15s}
 figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:10px}
 figcaption a{color:inherit}
 p{margin:0 0 1.2em}
@@ -90,7 +93,7 @@ footer p{margin:0 0 8px}
   <p class="meta">Discord bot cho Rikuhachima Aru. Fan project.</p>
 
   <figure>
-    <div class="art"><img src="aru.webp" width="1200" height="1697" alt="Rikuhachima Aru trong Blue Archive" loading="eager" decoding="async"></div>
+    <a class="art-link" href="https://www.pixiv.net/en/artworks/153847734" target="_blank" rel="noopener" aria-label="Xem fan art Rikuhachima Aru của Elvn trên Pixiv"><div class="art"><img src="aru.webp" width="1200" height="1697" alt="Rikuhachima Aru trong Blue Archive" loading="eager" decoding="async"></div></a>
     <figcaption>Fan art: <a href="https://www.pixiv.net/en/artworks/153847734" target="_blank" rel="noopener">Elvn</a> trên Pixiv. Bản quyền nhân vật thuộc NEXON Games và Yostar.</figcaption>
   </figure>
 
@@ -138,7 +141,7 @@ document.getElementById('theme').onclick=()=>{
 <script src="../nav.js"></script>
 
 <script type="module">
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
       .then(({ BAClickFX }) => {
         new BAClickFX({
