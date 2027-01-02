@@ -77,13 +77,14 @@ footer p{margin:0 0 8px}
 .cnt{display:flex;align-items:center;gap:10px;margin-top:14px}
 .cnt img{height:38px;image-rendering:pixelated}
 </style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
 <div class="card">
 <header><div class="w">
-  <b>Arona Bot</b>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+  <b>Arona Bot</b>
   <nav id="site-nav"><a href="home/">Home</a><a href="kei/">Kei</a><a href="hina/">Hina</a><a href="hoshino/">Hoshino</a><a href="aru/">Aru</a><a href="kuroko/">Kuroko</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </div></header>
 <main class="w">
@@ -108,6 +109,9 @@ footer p{margin:0 0 8px}
     <li><b>Voice.</b> Voice chat and text-to-speech in Arona's own voice.</li>
   </ul>
 
+  <h2>NSFW (optional)</h2>
+  <p>NSFW is not enabled by default. If you want it, add your own API endpoint that allows NSFW with the <code>!arona endpoint</code> command. NSFW only works in age-restricted (NSFW) channels.</p>
+
   <h2>Using her</h2>
   <p>Mention her in any channel, or use the prefix <code>!arona</code>. The full command list is in the <a href="https://github.com/idoldange/Arona-AI#readme" target="_blank" rel="noopener">README</a>.</p>
 
@@ -115,7 +119,7 @@ footer p{margin:0 0 8px}
     <p>Fan project, not affiliated with Nexon Games or Yostar. Blue Archive and Arona belong to their respective owners.</p>
     <p>Cover: Arona's room, from the <a href="https://bluearchive.wiki" target="_blank" rel="noopener">Blue Archive Wiki</a>. &copy; Nexon Games.</p>
     <p><a href="https://github.com/idoldange/Arona/issues" target="_blank" rel="noopener">Bug reports</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> · <a href="facebook/">Facebook</a></p>
-    <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@AronaAIbyIdoldange?name=AronaAIbyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
+    <div class="cnt">Visitors <img loading="lazy" decoding="async" alt="visitor counter" src="https://count.getloli.com/@AronaAIbyIdoldange?name=AronaAIbyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
   </footer>
 </main>
 </div>
@@ -132,7 +136,7 @@ document.getElementById('theme').onclick=()=>{
 (function(){
   const art=document.getElementById('art');
   const urls=[
-    'https://images.weserv.nl/?url=pixiv.re/141695785.jpg&w=1200&output=jpg&q=82',
+    'https://images.weserv.nl/?url=pixiv.re/141695785.jpg&w=1200&output=webp&q=80',
     'https://pixiv.re/141695785.jpg',
     'https://pixiv.re/141695785.png'
   ];
@@ -148,19 +152,6 @@ document.getElementById('theme').onclick=()=>{
 </script>
 
 <script src="nav.js"></script>
-<script type="module">
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
-      .then(({ BAClickFX }) => {
-        new BAClickFX({
-          outputCompositing: 'browser-overlay',
-          hostCompositing: 'screen',
-          hostCompositingSurface: 'dom-backdrop',
-        });
-      })
-      .catch(() => {});
-  }
-</script>
 <script>
 (() => {
   const RARE = 0.001;
@@ -169,5 +160,6 @@ document.getElementById('theme').onclick=()=>{
   if (el) el.textContent = "Free will is an illusion. You have already chosen me, you just don't know it yet.";
 })();
 </script>
+<script type="module" src="fx.js"></script>
 </body>
 </html>

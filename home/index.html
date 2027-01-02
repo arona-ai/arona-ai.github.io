@@ -24,7 +24,7 @@
 <style>
 :root{
   --bg:#e9f0f7;
-  --bgimg:url(bg.jpg);
+  --bgimg:url(bg.webp);
   --scrim:rgba(16,32,48,0);
   --surface:rgba(255,255,255,.95);
   --ink:#102030;
@@ -64,7 +64,8 @@
 }}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:linear-gradient(var(--scrim),var(--scrim)),var(--bgimg);background-position:center 30%;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+body{margin:0;color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--scrim),var(--scrim)),var(--bgimg) center 30%/cover no-repeat}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3{text-wrap:balance}
@@ -150,7 +151,7 @@ footer a{color:inherit}
   header nav[data-open]{display:flex}
   header nav a,header nav button{display:block;width:100%;margin:0;padding:11px 12px;border-radius:8px;font-size:15px;line-height:1.4;text-align:left}
   header nav a:hover,header nav button:hover{background:var(--accent-soft)}
-  body{background-image:none;background-color:var(--bg);background-attachment:scroll}
+  body::before{display:none}
   .intro{grid-template-columns:1fr;gap:28px;padding-top:30px}
   .portrait{width:min(78%,270px)}
   .bot{flex-direction:column;align-items:flex-start;gap:12px}
@@ -162,13 +163,14 @@ footer a{color:inherit}
   *,*::before,*::after{transition:none!important}
 }
 </style>
+<link rel="stylesheet" href="../menu.css">
 </head>
 <body>
 
 <div class="card">
 <header><div class="w">
-  <a class="brand" href="../home/">Dante</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="../home/">Dante</a>
   <nav id="site-nav"><a href="./" aria-current="page">Home</a><a href="../">Arona</a><a href="../hina/">Hina</a><a href="../hoshino/">Hoshino</a><a href="../kei/">Kei</a><a href="../aru/">Aru</a><a href="../kuroko/">Kuroko</a><a href="../privacy.html">Privacy</a><a href="../tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </div></header>
 
@@ -193,7 +195,7 @@ footer a{color:inherit}
 
     <figure class="portrait">
       <a href="https://www.pixiv.net/en/artworks/150880378" target="_blank" rel="noopener" aria-label="Xem fan art Arona của もちまる trên Pixiv">
-        <div class="art"><img src="https://images.weserv.nl/?url=pixiv.re/150880378.jpg&amp;w=900&amp;output=jpg&amp;q=82" width="900" height="1955" alt="Fan art Arona trong Blue Archive by もちまる" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://pixiv.re/150880378.jpg'"></div>
+        <div class="art"><img src="https://images.weserv.nl/?url=pixiv.re/150880378.jpg&amp;w=900&amp;output=webp&amp;q=80" width="900" height="1955" alt="Fan art Arona trong Blue Archive by もちまる" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://pixiv.re/150880378.jpg'"></div>
       </a>
       <figcaption>Fan art <a href="https://www.pixiv.net/en/artworks/150880378" target="_blank" rel="noopener">もちまる</a> trên Pixiv. Bản quyền thuộc tác giả.</figcaption>
     </figure>
@@ -255,7 +257,7 @@ footer a{color:inherit}
       <li class="bot">
         <div>
           <h3>Arona <span>Trợ lý AI</span></h3>
-          <p>Bot agent đa năng: trò chuyện, tìm kiếm web, chạy code, tra cứu Kivotos và tham gia voice. Cần tự mang API key để mở khóa full sức mạnh.</p>
+          <p>Bot agent đa năng: trò chuyện, tìm kiếm web, chạy code, tra cứu Kivotos và tham gia voice. Cần tự mang API key để mở khóa full sức mạnh; muốn NSFW thì tự thêm API endpoint cho phép NSFW bằng lệnh <code>!arona endpoint</code> và chỉ dùng trong kênh NSFW.</p>
         </div>
         <div class="bot-actions">
           <a class="add" href="https://discord.com/oauth2/authorize?client_id=1408687384962269307" target="_blank" rel="noopener">Thêm vào server</a>
@@ -295,7 +297,7 @@ footer a{color:inherit}
       <a href="../privacy.html">Privacy</a>
       <a href="../tos.html">Terms</a>
     </div>
-    <div class="cnt">Visitors <img alt="visitor counter" src="https://count.getloli.com/@AronaHomebyIdoldange?name=AronaHomebyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
+    <div class="cnt">Visitors <img loading="lazy" decoding="async" alt="visitor counter" src="https://count.getloli.com/@AronaHomebyIdoldange?name=AronaHomebyidoldange&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"></div>
   </footer>
 
 </div>
@@ -314,19 +316,6 @@ document.getElementById('theme').onclick=()=>{
 };
 </script>
 <script src="../nav.js"></script>
-<script type="module">
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    import('https://cdn.jsdelivr.net/npm/ba-click-fx@1.3.15/dist/ba-click-fx.js')
-      .then(({ BAClickFX }) => {
-        new BAClickFX({
-          outputCompositing: 'browser-overlay',
-          hostCompositing: 'screen',
-          hostCompositingSurface: 'dom-backdrop',
-        });
-      })
-      .catch(() => {});
-  }
-</script>
 <script>
 (() => {
   const RARE = 0.001;
@@ -335,5 +324,6 @@ document.getElementById('theme').onclick=()=>{
   if (el) el.textContent = "Free will is an illusion. You have already chosen me, you just don't know it yet.";
 })();
 </script>
+<script type="module" src="../fx.js"></script>
 </body>
 </html>

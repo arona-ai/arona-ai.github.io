@@ -25,8 +25,20 @@
     border-radius: 6px;
   }
 </style>
+<style>
+  .top{--bg:#0d1117;--line:#30363d;--soft:#1b2635;max-width:860px;margin:0 auto;padding:16px 24px 0;box-sizing:border-box;font:16px/1.4 system-ui,sans-serif;color:#e6edf3}
+  .top .nav-toggle{align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:#8b949e;font-size:19px;cursor:pointer}
+  .top nav a{color:#c9d1d9;text-decoration:none;box-sizing:border-box}
+  .top nav{box-sizing:border-box}
+</style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
+<header class="top">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+  <b>Arona Bot</b>
+  <nav id="site-nav"><a href="./">Arona</a><a href="home/">Home</a><a href="kei/">Kei</a><a href="hina/">Hina</a><a href="hoshino/">Hoshino</a><a href="aru/">Aru</a><a href="kuroko/">Kuroko</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a></nav>
+</header>
 <article class="markdown-body">
 
 <h1>Privacy Policy — Arona Bot</h1>
@@ -62,7 +74,7 @@
 <li><strong>Google Gemini API</strong> (chat text, images, and tool-use requests) for AI responses</li>
 <li><strong>Web search</strong> (via <code>ddgs</code>) for search queries you trigger</li>
 <li><strong>SchaleDB</strong> for Blue Archive game data lookups</li>
-<li>Any other third-party APIs a specific feature integrates with</li>
+<li>Any other third-party APIs a specific feature integrates with, including any custom API endpoint you configure (such as an NSFW-capable endpoint added via <code>!arona endpoint</code>, usable only in age-restricted NSFW channels)</li>
 </ul>
 
 <h2>Purposes</h2>
@@ -96,5 +108,6 @@
 <p>© 2026 Arona Bot / idoldange</p>
 
 </article>
+<script src="nav.js"></script>
 </body>
 </html>

@@ -28,8 +28,4 @@
     if (e.key === 'Escape') set(false);
   });
 
-  const desktop = matchMedia('(min-width: 621px)');
-  desktop.addEventListener('change', (e) => {
-    if (e.matches) set(false);
-  });
 })();

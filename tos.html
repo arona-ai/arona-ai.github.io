@@ -25,8 +25,20 @@
     border-radius: 6px;
   }
 </style>
+<style>
+  .top{--bg:#0d1117;--line:#30363d;--soft:#1b2635;max-width:860px;margin:0 auto;padding:16px 24px 0;box-sizing:border-box;font:16px/1.4 system-ui,sans-serif;color:#e6edf3}
+  .top .nav-toggle{align-items:center;justify-content:center;width:40px;height:40px;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:#8b949e;font-size:19px;cursor:pointer}
+  .top nav a{color:#c9d1d9;text-decoration:none;box-sizing:border-box}
+  .top nav{box-sizing:border-box}
+</style>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
+<header class="top">
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
+  <b>Arona Bot</b>
+  <nav id="site-nav"><a href="./">Arona</a><a href="home/">Home</a><a href="kei/">Kei</a><a href="hina/">Hina</a><a href="hoshino/">Hoshino</a><a href="aru/">Aru</a><a href="kuroko/">Kuroko</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/Arona-AI" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a></nav>
+</header>
 <article class="markdown-body">
 
 <h1>Terms of Service — Arona Bot</h1>
@@ -51,7 +63,7 @@
 </ul>
 
 <h2>4. NSFW content</h2>
-<p>Any adult-content-adjacent features (if enabled) must follow Discord's NSFW channel rules. The operator may restrict features in a server for misuse.</p>
+<p>Any adult-content-adjacent features (if enabled) must follow Discord's NSFW channel rules. The operator may restrict features in a server for misuse. Arona does not enable NSFW by default; users must add their own NSFW-capable API endpoint via the <code>!arona endpoint</code> command, and NSFW only works in age-restricted (NSFW) channels.</p>
 
 <h2>5. Availability — no warranty</h2>
 <p>The Service is provided on a best-effort basis, without warranties of uptime, accuracy, or fitness for a particular purpose. AI-generated responses may be inaccurate. The Service may stop or slow without notice due to the operator's environment or third-party API availability (e.g. Gemini API rate limits/outages).</p>
@@ -85,5 +97,6 @@
 <p>© 2026 Arona Bot / idoldange</p>
 
 </article>
+<script src="nav.js"></script>
 </body>
 </html>

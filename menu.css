@@ -1,0 +1,10 @@
+/* Hamburger menu on every screen size, placed left of the site name. */
+header .w,.top{position:relative;display:flex;justify-content:flex-start;align-items:center;gap:12px}
+header .nav-toggle,.top .nav-toggle{display:inline-flex;flex:none}
+header nav,.top nav{position:absolute;top:calc(100% + 8px);left:22px;right:auto;display:none;flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:min(230px,calc(100vw - 44px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:30}
+.top nav{left:0}
+header nav[data-open],.top nav[data-open]{display:flex}
+header nav a,header nav button,.top nav a,.top nav button{display:block;flex:none;width:100%;margin:0;padding:11px 12px;border:0;border-radius:8px;font-size:15px;line-height:1.4;text-align:left}
+header nav a:hover,header nav button:hover,.top nav a:hover,.top nav button:hover{background:var(--soft,var(--accent-soft))}
+/* .card clips its children; let the open menu extend past it. */
+.card{overflow:visible}

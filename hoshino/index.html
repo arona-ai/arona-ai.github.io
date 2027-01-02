@@ -21,11 +21,11 @@
 <style>
 :root{
   --bg:#0b1220;--ink:#f6f8fc;--mute:#c8d3e2;--line:rgba(255,255,255,.12);--link:#a9d4ff;--card:rgba(8,15,25,.92);--cardline:rgba(255,255,255,.14);--soft:rgba(255,255,255,.06);
-  --bgimg:url(l2d.png);
+  --bgimg:url(l2d.webp);
   --bgoverlay:linear-gradient(160deg,rgba(6,13,26,.72),rgba(35,75,140,.5) 55%,rgba(90,150,220,.38));
   color-scheme:dark;--ar:1.8;
 }
-:root[data-theme=light]{--bg:#fbfcfe;--ink:#1c2733;--mute:#4f6175;--line:rgba(28,39,51,.14);--link:#0b6fd6;--card:rgba(251,252,254,.95);--cardline:rgba(15,23,42,.08);--soft:rgba(13,30,48,.06);--bgimg:url(l2d.png);--bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(210,235,255,.6) 55%,rgba(120,180,255,.42));color-scheme:light}
+:root[data-theme=light]{--bg:#fbfcfe;--ink:#1c2733;--mute:#4f6175;--line:rgba(28,39,51,.14);--link:#0b6fd6;--card:rgba(251,252,254,.95);--cardline:rgba(15,23,42,.08);--soft:rgba(13,30,48,.06);--bgimg:url(l2d.webp);--bgoverlay:linear-gradient(160deg,rgba(255,255,255,.55),rgba(210,235,255,.6) 55%,rgba(120,180,255,.42));color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -71,12 +71,13 @@ footer p{margin:0 0 7px}
   nav a:hover,nav button:hover{background:var(--soft)}
 }
 </style>
+<link rel="stylesheet" href="../menu.css">
 </head>
 <body>
 <div class="card">
 <header>
-  <b>Hoshino</b>
   <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+  <b>Hoshino</b>
   <nav id="site-nav"><a href="../home/">Home</a><a href="../">Arona</a><a href="../kei/">Kei</a><a href="../hina/">Hina</a><a href="../aru/">Aru</a><a href="../kuroko/">Kuroko</a><a href="privacy.html">Privacy</a><a href="tos.html">Terms</a><a href="https://github.com/idoldange/hoshino-roleplay-ai" target="_blank" rel="noopener">Source</a><a href="https://discord.gg/mzeQTHgxWG" target="_blank" rel="noopener">Support</a><button id="theme">Theme</button></nav>
 </header>
 <main>
@@ -84,7 +85,7 @@ footer p{margin:0 0 7px}
   <p class="meta">Discord bot cho Takanashi Hoshino. Fan project.</p>
 
   <figure>
-    <a href="https://www.pixiv.net/en/artworks/148367271" target="_blank" rel="noopener"><div class="art"><img src="https://images.weserv.nl/?url=pixiv.re/148367271.jpg&amp;w=1600&amp;output=jpg&amp;q=82" alt="Fan art Takanashi Hoshino by Xenomorph" onerror="this.onerror=null;this.src='https://pixiv.re/148367271.jpg'"></div></a>
+    <a href="https://www.pixiv.net/en/artworks/148367271" target="_blank" rel="noopener"><div class="art"><img src="https://images.weserv.nl/?url=pixiv.re/148367271.jpg&amp;w=1600&amp;output=webp&amp;q=80" alt="Fan art Takanashi Hoshino by Xenomorph" onerror="this.onerror=null;this.src='https://pixiv.re/148367271.jpg'"></div></a>
     <figcaption>Art: <a href="https://www.pixiv.net/en/artworks/148367271" target="_blank" rel="noopener">Tác phẩm trên Pixiv</a> by <a href="https://www.pixiv.net/en/users/33950104" target="_blank" rel="noopener">Xenomorph</a>. Bản quyền thuộc tác giả.</figcaption>
   </figure>
 
